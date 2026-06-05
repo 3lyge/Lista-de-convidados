@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de convidados</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="cardboxes">
+        <div class="card">
+            <h1>Presentes</h1>
+            <h3>Caros convidados, essa é a página onde está a lista de presentes para o casamento e também a confirmação de presença dos convidados.</h3>
+            <h4>Instruções:</h4>
+            <P>Preencham os campos de nome, email, e de valor de presente para confirmar a presença.</P>
+            <form>
+                <p><Label>Nome: <Input id="nome" type="text" placeholder=" Ex: Levi Almeida" required></Label></p>
+                <p><Label>Email: <Input id="email" type="email" placeholder=" Ex: levialmeida@email.com" required></Label></p>
+                <p><label>Valor: <Input id="valor" type="number" placeholder=" Ex: R$100,00" required></label></p>
+                <p><button id="add"> Adicionar </button></p>
+            </form>
+        </div>
+        <div class="lista">
+            <h2>Presença confirmada</h2>
+            <ul></ul>
+        </div>
+    </div>
+
+
+
+
+<script src="Script.js"></script>
+</body>
+</html>

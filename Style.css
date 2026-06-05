@@ -1,0 +1,34 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    min-height: 100vh;
+}
+.card{
+    display: flex;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    width: 500px;
+    height: 100%;
+    padding-top: 40px;
+}
+.lista{
+    flex-direction: column;
+    padding-top: 20px;
+}
+.cardboxes{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
