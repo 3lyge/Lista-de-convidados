@@ -2,7 +2,6 @@ const API = "https://crudcrud.com/api/b7dd6b9b9a604833a17fa187e71e4ca5/convidado
 
 const addNome  = document.getElementById("nome");
 const addEmail = document.getElementById("email");
-const addValor = document.getElementById("valor");
 const btnAdd   = document.getElementById("add");
 
 // Carrega a lista do CrudCrud e renderiza do zero
@@ -16,14 +15,15 @@ function carregarLista() {
       dados.forEach((element) => {
         criarItem(element.nome, element._id);
       });
-    });
+    })
+    .catch(() => alert("Erro ao carregar a lista de convidados."));
 }
 
 // ─ Cria um <li> na tela com o botão de deletar 
-function criarItem(nome, id) {
+function criarItem(nome,email ,id) {
   const ul = document.querySelector("ul");
   const li = document.createElement("li");
-  li.textContent = nome;
+  li.textContent = `${nome} — ${email}`;
 
   const btnDel = document.createElement("button");
   btnDel.textContent = "X";
@@ -33,7 +33,8 @@ function criarItem(nome, id) {
     fetch(`${API}/${id}`, { method: "DELETE" })
       .then(() => {
         li.remove(); // remove da tela só após confirmar o DELETE
-      });
+      })
+      .catch(() => alert("Erro ao deletar convidado."));
   });
 
   li.appendChild(btnDel);
@@ -52,16 +53,15 @@ btnAdd.addEventListener("click", (evento) => {
     body: JSON.stringify({
       nome:  addNome.value,
       email: addEmail.value,
-      valor: addValor.value,
     }),
   })
     .then((response) => response.json())
     .then((dados) => {
-      criarItem(dados.nome, dados._id);
+      criarItem(dados.nome, dados.email, dados._id);
       addNome.value  = "";
       addEmail.value = "";
-      addValor.value = "";
-    });
+    })
+    .catch(() => alert("Erro ao adicionar convidado."));
 });
 
 // Carrega a lista assim que a página abre 
